@@ -1,0 +1,68 @@
+# Render Blueprint for the AI Mock Interview backend.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# How to use: push this repo to GitHub, then in Render choose
+# "New +" -> "Blueprint" and select the repo. Render reads this file,
+# creates the service below, and prompts you for every env var marked
+# `sync: false` (secrets are never stored in this file).
+# Full walkthrough: DEPLOYMENT.md
+services:
+  - type: web
+    name: ai-mock-interview-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      # Neon PostgreSQL connection string.
+      # MUST start with postgresql+psycopg:// (add "+psycopg" if Neon
+      # gives you a plain postgresql:// URL). See DEPLOYMENT.md step 1.
+      - key: DATABASE_URL
+        sync: false
+      # Render generates a strong random secret for signing JWTs.
+      # (The code default is a dev-only placeholder — never use it live.)
+      - key: JWT_SECRET
+        generateValue: true
+      # Real LLM: set LLM_PROVIDER to "gemini" or "openai" and paste your
+      # key. Leave provider as "mock" to run key-free (demo-safe).
+      - key: LLM_PROVIDER
+        value: mock
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: gemini-2.5-flash
+      # Voice transcription model; empty = provider default
+      # (OpenAI whisper-1, Gemini uses LLM_MODEL). Needs LLM_API_KEY set.
+      - key: TRANSCRIBE_MODEL
+        value: ""
+      # Resume-JD matching embeddings (pgvector on Neon); empty = provider
+      # default (OpenAI text-embedding-3-small / Gemini text-embedding-004).
+      # Mock mode uses a local fallback embedding, no key needed.
+      - key: EMBEDDING_MODEL
+        value: ""
+      # Max new interview sessions per user per day (LLM cost protection).
+      - key: DAILY_SESSION_LIMIT
+        value: "10"
+      # Coding Interview Mode execution (Judge0 only, never local).
+      # Default public Judge0 CE; for reliability use RapidAPI Judge0 CE
+      # (https://judge0-ce.p.rapidapi.com) + JUDGE0_API_KEY, or self-host.
+      - key: JUDGE0_BASE_URL
+        value: https://ce.judge0.com
+      - key: JUDGE0_API_KEY
+        sync: false
+      - key: CODING_DAILY_SESSION_LIMIT
+        value: "20"
+      # Admin dashboard access (comma-separated emails).
+      - key: ADMIN_EMAILS
+        sync: false
+      # Optional SMTP for reminder emails (blank = in-app only).
+      - key: SMTP_HOST
+        value: ""
+      - key: SMTP_FROM
+        value: ""
+      # Your Vercel frontend domain, e.g. https://ai-mock-interview.vercel.app
+      # Comma-separate multiple origins. You will update this AFTER the
+      # Vercel deploy (DEPLOYMENT.md step 4), then redeploy this service.
+      - key: CORS_ORIGINS
+        sync: false

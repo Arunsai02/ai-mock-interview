@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.pytest_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+
+# Env + local database (never commit secrets or local data)
+.env
+.env.local
+*.db
+*.db.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
