@@ -1,5 +1,7 @@
 # AI Mock Interview
 
+**Live demo:** https://ai-mock-interview-seven-ochre.vercel.app — click "Try the demo" (backend on Render free tier may take ~50s to wake on first load).
+
 Practice role-based mock interviews with scored feedback. Pick a role and
 topics, answer questions one at a time, get a follow-up when your answer is
 shallow, and finish with a report showing weak topics to revise. A dashboard
@@ -252,7 +254,7 @@ Full tick-off checklist: **[DEPLOYMENT.md](DEPLOYMENT.md)**. Summary:
 4. **Back to Render** — set `CORS_ORIGINS=https://<your-app>.vercel.app`
    and redeploy, then verify the demo login on the live site.
 
-Live demo: _add Vercel URL here after deploying_ ·
+Live demo: https://ai-mock-interview-seven-ochre.vercel.app ·
 Demo login: `demo@mockinterview.test` / `Password123`
 (Note: Render's free tier sleeps when idle — the first request after a
 break can take ~50 seconds to wake the backend.)
