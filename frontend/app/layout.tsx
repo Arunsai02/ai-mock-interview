@@ -17,7 +17,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <Nav />
-        <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+        <main className="min-h-[calc(100vh-72px)]">{children}</main>
       </body>
     </html>
   );

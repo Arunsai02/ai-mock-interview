@@ -65,9 +65,9 @@ export default function DashboardCharts({ dashboard }: { dashboard: Dashboard })
                 <Line
                   type="monotone"
                   dataKey="score"
-                  stroke="#0f172a"
+                  stroke="#4f46e5"
                   strokeWidth={2.5}
-                  dot={{ r: 4, fill: "#0f172a" }}
+                  dot={{ r: 4, fill: "#4f46e5" }}
                   activeDot={{ r: 6 }}
                 />
               </LineChart>
