@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -7,10 +7,12 @@ const mocks = vi.hoisted(() => ({
   push: vi.fn(),
   getStoredUser: vi.fn(),
   clearAuth: vi.fn(),
+  pathname: "/",
 }));
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: mocks.push }),
+  usePathname: () => mocks.pathname,
 }));
 
 vi.mock("@/lib/api", () => ({
@@ -23,6 +25,7 @@ import Nav from "@/components/Nav";
 describe("Nav", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.pathname = "/";
   });
 
   it("shows Log in / Register when logged out", async () => {
@@ -47,7 +50,7 @@ describe("Nav", () => {
     });
     render(<Nav />);
 
-    expect(await screen.findByText("Arun")).toBeInTheDocument();
+    expect(await screen.findByLabelText("Arun")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /dashboard/i })).toHaveAttribute(
       "href",
       "/dashboard",
@@ -58,6 +61,10 @@ describe("Nav", () => {
     expect(
       screen.queryByRole("link", { name: /register/i }),
     ).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /voice/i })).toHaveAttribute(
+      "href",
+      "/voice",
+    );
   });
 
   it("logging out clears auth and goes home", async () => {
@@ -76,5 +83,31 @@ describe("Nav", () => {
 
     expect(mocks.clearAuth).toHaveBeenCalledTimes(1);
     expect(mocks.push).toHaveBeenCalledWith("/");
+  });
+
+  it("shows mobile navigation and closes it after a route change", async () => {
+    mocks.getStoredUser.mockReturnValue({
+      id: 1,
+      name: "Arun",
+      email: "arun@example.com",
+      has_resume: false,
+    });
+    const user = userEvent.setup();
+    const { rerender } = render(<Nav />);
+
+    await user.click(
+      await screen.findByRole("button", { name: /open navigation menu/i }),
+    );
+    const menu = document.getElementById("mobile-navigation");
+    if (!menu) throw new Error("Mobile navigation menu did not open");
+    expect(
+      within(menu).getByRole("link", { name: "Voice" }),
+    ).toHaveAttribute("href", "/voice");
+
+    mocks.pathname = "/voice";
+    rerender(<Nav />);
+    expect(
+      await screen.findByRole("button", { name: /open navigation menu/i }),
+    ).toHaveAttribute("aria-expanded", "false");
   });
 });

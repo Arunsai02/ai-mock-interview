@@ -142,7 +142,7 @@ export default function AnalyticsPage() {
                       <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                       <YAxis domain={[0, 10]} />
                       <Tooltip />
-                      <Line type="monotone" dataKey="overall_score" stroke="#0f172a" strokeWidth={2} />
+                      <Line type="monotone" dataKey="overall_score" stroke="#4f46e5" strokeWidth={2} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
@@ -161,7 +161,7 @@ export default function AnalyticsPage() {
                       <XAxis type="number" domain={[0, 10]} />
                       <YAxis type="category" dataKey="topic" width={110} tick={{ fontSize: 11 }} />
                       <Tooltip />
-                      <Bar dataKey="average_score" fill="#0f172a" />
+                      <Bar dataKey="average_score" fill="#4f46e5" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

@@ -5,3 +5,101 @@
 body {
   @apply bg-slate-50 text-slate-900 antialiased;
 }
+
+main {
+  min-height: calc(100vh - 72px);
+}
+
+main > .space-y-6,
+main > .space-y-8 {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 2rem clamp(1rem, 3vw, 2rem);
+}
+
+main > .mx-auto.max-w-md,
+main > .mx-auto.max-w-2xl,
+main > .mx-auto.max-w-3xl {
+  margin-block: 2rem;
+}
+
+main input:not([type="checkbox"]):not([type="radio"]),
+main select,
+main textarea {
+  border-radius: 0.75rem;
+  border-color: #cbd5e1;
+  background-color: #fff;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+main input::placeholder,
+main textarea::placeholder {
+  color: #94a3b8;
+}
+
+main input:not([type="checkbox"]):not([type="radio"]):focus,
+main select:focus,
+main textarea:focus {
+  border-color: #818cf8;
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(99 102 241 / 15%);
+}
+
+main input[type="checkbox"],
+main input[type="radio"] {
+  accent-color: #4f46e5;
+}
+
+main button {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+main button:focus-visible,
+main a:focus-visible {
+  outline: 3px solid rgb(99 102 241 / 40%);
+  outline-offset: 2px;
+}
+
+main button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+main button.bg-slate-900,
+main a.bg-slate-900 {
+  background-color: #4f46e5;
+}
+
+main button.bg-slate-900:hover,
+main a.bg-slate-900:hover {
+  background-color: #4338ca;
+}
+
+main .rounded-xl.border.bg-white {
+  border-color: #e2e8f0;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%), 0 8px 24px rgb(15 23 42 / 3%);
+}
+
+main h1 {
+  color: #0f172a;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 640px) {
+  main > .space-y-6,
+  main > .space-y-8 {
+    padding: 1.25rem 1rem;
+  }
+
+  main > .mx-auto.max-w-md,
+  main > .mx-auto.max-w-2xl,
+  main > .mx-auto.max-w-3xl {
+    margin-block: 1.25rem;
+  }
+}
+
+::selection {
+  background: #c7d2fe;
+  color: #1e1b4b;
+}
