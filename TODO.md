@@ -9,11 +9,11 @@ Alembic, Recharts dashboard + UI polish, resume PDF upload, voice
 answers, pgvector resume-JD matching, backend + frontend tests, GitHub
 Actions CI, and deployment prep (Dockerfile, render.yaml, DEPLOYMENT.md
 checklist). The app still runs with no API key (mock mode, SQLite,
-local fallback embeddings). Remaining: actually deploying (follow
-DEPLOYMENT.md with your Neon/Render/Vercel accounts) and adding your
-own LLM API key for real-LLM/Whisper/embedding mode.
+local fallback embeddings). Deployed live on Vercel (frontend) +
+Render (backend) + Neon (database) in mock mode. Remaining: adding
+your own LLM API key for real-LLM/Whisper/embedding mode.
 
-The original Copilot prompts are kept below for reference/learning.
+The original build prompts are kept below for reference/learning.
 
 ---
 
@@ -154,7 +154,7 @@ Put it live with a demo link for the resume. Requires steps 1 and 2.
 
 - [x] Base version: Next.js + FastAPI + SQLite + mock LLM, auth + demo
   login, interview flow, scored feedback, final report, history/dashboard,
-  backend tests, README, Copilot instructions.
+  backend tests, README, build instructions.
 - [x] Step 1: Gemini + OpenAI via httpx, structured JSON + Pydantic
   validation, retry once, mock fallback, follow-up questions,
   DAILY_SESSION_LIMIT (429), LLM tests with mocked HTTP.
