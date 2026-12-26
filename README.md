@@ -7,6 +7,8 @@ description matching, coding practice, and performance tracking in one place.
 
 **Demo account:** `demo@mockinterview.test` / `Password123`
 
+![AI Mock Interview dashboard](docs/dashboard.png)
+
 > The backend runs on Render's free tier and may take ~50 seconds to wake up
 > after inactivity. The live demo runs in mock mode (built-in question bank +
 > heuristic scoring, no API key needed). Add a Gemini or OpenAI key locally
